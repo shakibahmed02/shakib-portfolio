@@ -667,8 +667,8 @@ dialog.mini p.sub{margin:0 0 1.1rem;color:var(--tx2);font-size:.92rem}
 <div id="t1"><form id="mf" novalidate style="padding:1.2rem">
 <label>Category<select id="mc"></select></label>
 <label>Subcategory<select id="ms"></select></label>
-<label id="mgwrap">Folder / Group (optional)<input id="mgname" list="mglist" autocomplete="off" placeholder="Leave empty, or type a folder name (e.g. Perfume)"><datalist id="mglist"></datalist></label>
-<small class="filehint" id="mghint">Type a new name to create a folder, or pick an existing one. Designs with no folder show under “Others”.</small>
+<label id="mgwrap">Folder (optional)<select id="mgsel"></select></label>
+<small class="filehint" id="mghint">Pick a folder for this design, or “No folder”. Create folders in the Subcategories tab.</small>
 <label>Title (optional)<input id="mt" placeholder="Leave empty to use the subcategory name"></label>
 <label>Description (optional)<textarea id="mds" style="min-height:80px"></textarea></label>
 <label><span id="mil">Design images (you can select many)</span><input id="mi" type="file" accept="image/*" multiple></label>
@@ -682,7 +682,13 @@ dialog.mini p.sub{margin:0 0 1.1rem;color:var(--tx2);font-size:.92rem}
 <div id="t2" class="hid"><div class="fil" id="sgb" style="justify-content:flex-start"></div>
 <div id="sl"></div>
 <form id="sf2" novalidate style="padding:1rem;margin-top:1rem"><label>New subcategory name<input id="sn" placeholder="e.g. Menu Design"></label><div class="cta"><button class="btn s" type="submit">Add subcategory</button></div></form>
-<div class="lv" id="sst" role="status"></div></div>
+<div class="lv" id="sst" role="status"></div>
+<hr style="border:0;border-top:1px solid #2b2b2b;margin:1.4rem 0">
+<h4 style="margin:0 0 .3rem;font-size:1.05rem">Folders <small class="lv" style="font-weight:400">(inside a subcategory)</small></h4>
+<div style="padding:1rem"><label>Subcategory<select id="fsub"></select></label>
+<div id="fl" style="margin:.7rem 0"></div>
+<form id="ff" novalidate style="padding:0"><label>New folder name<input id="fn" placeholder="e.g. Perfume"></label><div class="cta"><button class="btn s" type="submit">Add folder</button></div></form>
+<div class="lv" id="fst" role="status"></div></div></div>
 
 <div id="t3" class="hid"><p class="lv">Bring over the projects you saved with the old version of the site (the old Publish data).</p>
 <div class="cta" style="margin-top:.8rem"><button class="btn s o" id="imp" type="button">Import old projects</button></div><div class="lv" id="ist" role="status"></div>
@@ -928,12 +934,12 @@ $('dx').addEventListener('click',cl);dl.addEventListener('click',function(e){if(
 /* ================= ADMIN PANEL ================= */
 var mg=$('mg'),asg='graphic';
 function say(t){$('mst').textContent=t}
-function refreshAll(){refresh();subSel();renderSubsAdmin();$('mwarn').hidden=S.ok}
+function refreshAll(){refresh();subSel();renderSubsAdmin();renderFolderUI();$('mwarn').hidden=S.ok}
 function fillGroups(){
  var sid=+$('ms').value;
  if($('mgwrap'))$('mgwrap').style.display=HASGRP?'block':'none';
  if($('mghint'))$('mghint').style.display=HASGRP?'block':'none';
- if($('mglist'))$('mglist').innerHTML=groupsOf(sid).map(function(g){return "<option value='"+ea(g.name)+"'>"}).join('')}
+ if($('mgsel')){var prev=$('mgsel').value;$('mgsel').innerHTML="<option value=''>— No folder (show under “Others”) —</option>"+groupsOf(sid).map(function(g){return "<option value='"+g.id+"'>"+esc(g.name)+"</option>"}).join('');if(prev&&[].some.call($('mgsel').options,function(o){return o.value===prev}))$('mgsel').value=prev}}
 function subSel(){
  var k=$('mc').value||'graphic';
  $('ms').innerHTML=subsOf(k).map(function(s){return "<option value='"+s.id+"'>"+esc(s.name)+"</option>"}).join('');
@@ -954,10 +960,7 @@ $('mf').addEventListener('submit',async function(e){
  btn.disabled=true;
  try{
   var gid=null;
-  if(HASGRP){var gn=$('mgname').value.trim();
-   if(gn){var ex=groupsOf(subId).filter(function(g){return g.name.toLowerCase()===gn.toLowerCase()})[0];
-    if(ex)gid=ex.id;
-    else{say('Creating folder…');var gpos=groupsOf(subId).reduce(function(m,g){return Math.max(m,g.position||0)},0)+1;var gr=await rest('POST','groups',[{sub_id:subId,name:gn,position:gpos}],true);S.groups=S.groups.concat(gr);gid=gr[0].id}}}
+  if(HASGRP){var gv=$('mgsel').value;gid=gv?+gv:null}
   if(MAIN[k].type==='image'){
    if(!files.length){say('Choose at least one image.');return}
    var base=projsOf(subId).length,rows=[];
@@ -981,7 +984,7 @@ $('mf').addEventListener('submit',async function(e){
    say('Saving…');await rest('POST','projects',[vrow],true)}
   var ps=await rest('GET','projects?select=*&order=id.asc');S.projects=ps||[];sortProjects();
   pendingFiles=[];renderFilePrev();
-  $('mt').value='';$('mds').value='';$('mi').value='';$('mvf').value='';$('mv').value='';$('mgname').value='';fillGroups();
+  $('mt').value='';$('mds').value='';$('mi').value='';$('mvf').value='';$('mv').value='';fillGroups();
   refreshAll();say('Added successfully ✓');
  }catch(err){say('Failed: '+err.message)}
  finally{btn.disabled=false}});
@@ -996,7 +999,7 @@ function renderSubsAdmin(){
   "<button class='btn s o' type='button' data-a='rn' data-id='"+s.id+"'>Rename</button> "+
   "<button class='btn s' type='button' data-a='rm' data-id='"+s.id+"'>Delete</button></span></div>"}).join(''):"<p class='lv'>No subcategories yet.</p>"}
 function sst(t){$('sst').textContent=t}
-$('sgb').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;asg=b.dataset.k;renderSubsAdmin()});
+$('sgb').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;asg=b.dataset.k;renderSubsAdmin();renderFolderUI()});
 $('sf2').addEventListener('submit',async function(e){
  e.preventDefault();var n=$('sn').value.trim();if(!n){sst('Type a name first.');return}
  if(!S.ok){sst('Database is not ready. Run supabase-setup.sql first.');return}
@@ -1120,6 +1123,32 @@ async function delGroup(gid,gn){
   S.projects.forEach(function(p){if(String(p.group_id)===String(gid))p.group_id=null});
   refreshAll()}
  catch(err){alert('Could not delete folder: '+err.message)}}
+/* ---- FOLDER MANAGEMENT (admin, Subcategories tab) ---- */
+function renderFolderUI(){
+ if(!$('fsub'))return;
+ var list=subsOf(asg),sel=$('fsub'),prev=sel.value;
+ sel.innerHTML=list.map(function(s){return "<option value='"+s.id+"'>"+esc(s.name)+"</option>"}).join('');
+ if(prev&&[].some.call(sel.options,function(o){return o.value===prev}))sel.value=prev;
+ renderFl()}
+function renderFl(){
+ if(!$('fl'))return;
+ if(!HASGRP){$('fl').innerHTML="<p class='lv'>Run update2.sql once in Supabase to enable folders.</p>";return}
+ var sid=+$('fsub').value,gs=groupsOf(sid);
+ $('fl').innerHTML=gs.length?gs.map(function(g){var c=projsOfGroup(g.id).length;
+  return "<div class='mi'><span>"+esc(g.name)+" <small class='lv'>("+c+")</small></span><span><button class='btn s o' type='button' data-fa='rn' data-id='"+g.id+"'>Rename</button> <button class='btn s' type='button' data-fa='rm' data-id='"+g.id+"' data-gn='"+ea(g.name)+"'>Delete</button></span></div>"}).join(''):"<p class='lv'>No folders in this subcategory yet. Add one below.</p>"}
+$('fsub').addEventListener('change',renderFl);
+$('ff').addEventListener('submit',async function(e){e.preventDefault();
+ var sid=+$('fsub').value,nm=$('fn').value.trim();
+ if(!HASGRP){$('fst').textContent='Run update2.sql once in Supabase to enable folders.';return}
+ if(!sid){$('fst').textContent='Pick a subcategory first.';return}
+ if(!nm){$('fst').textContent='Type a folder name.';return}
+ try{var pos=groupsOf(sid).reduce(function(m,g){return Math.max(m,g.position||0)},0)+1;
+  var gr=await rest('POST','groups',[{sub_id:sid,name:nm,position:pos}],true);S.groups=S.groups.concat(gr);$('fn').value='';renderFl();fillGroups();$('fst').textContent='Folder added ✓'}
+ catch(err){$('fst').textContent='Failed: '+err.message}});
+$('fl').addEventListener('click',async function(e){var b=e.target.closest('button');if(!b)return;var id=+b.dataset.id,a=b.dataset.fa,g=(S.groups||[]).filter(function(x){return x.id===id})[0];if(!g)return;
+ if(a==='rn'){var nn=prompt('New folder name',g.name);if(!nn||!nn.trim()||nn.trim()===g.name)return;
+  try{await rest('PATCH','groups?id=eq.'+id,{name:nn.trim()},true);g.name=nn.trim();renderFl();fillGroups();refresh();$('fst').textContent='Renamed ✓'}catch(err){$('fst').textContent='Failed: '+err.message}}
+ else if(a==='rm'){await delGroup(id,b.dataset.gn)}});
 
 /* ================= NEW: LIGHTBOX NAVIGATION (C6) ================= */
 var curIdx=0;
