@@ -556,6 +556,37 @@ dialog.mini p.sub{margin:0 0 1.1rem;color:var(--tx2);font-size:.92rem}
 .pj .ordbox input:focus{outline:2px solid var(--red);outline-offset:1px}
 .pj .gx{position:absolute;top:8px;right:8px;z-index:4;width:30px;height:30px;border-radius:9px;border:0;background:rgba(20,20,20,.85);color:#fff;display:grid;place-items:center;font-size:.85rem;cursor:pointer;backdrop-filter:blur(4px)}
 .pj .gx:hover{background:var(--red)}
+/* ===== G2/G3/G4: expanded portfolio + name-button + covers ===== */
+#cc{display:block}
+.catblock{margin-bottom:2.4rem}
+.catblock:last-child{margin-bottom:0}
+.catbanner{position:relative;height:150px;border-radius:16px;overflow:hidden;margin-bottom:1.1rem;border:1px solid var(--line)}
+.catbanner>img{width:100%;height:100%;object-fit:cover;display:block}
+.catbanner .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:1.2rem;background:linear-gradient(to top,rgba(10,10,12,.9),rgba(10,10,12,.15) 70%)}
+.subgrid{grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:1rem}
+/* name as a button, position top / middle / bottom */
+.namebtn{display:inline-block;align-self:flex-start;background:var(--red);color:#fff;padding:.42rem .9rem;border-radius:11px;font-weight:700;font-size:1.02rem;line-height:1.15;box-shadow:0 5px 16px rgba(0,0,0,.42)}
+.namebtn.big{font-size:1.18rem;padding:.5rem 1.05rem}
+.pos-mid .namebtn,.pos-top.catbanner .namebtn{align-self:center}
+.pos-top .ov{justify-content:flex-start!important;background:linear-gradient(to bottom,rgba(10,10,12,.9),rgba(10,10,12,.12) 70%)!important}
+.pos-mid .ov{justify-content:center!important;align-items:center!important;text-align:center!important;background:rgba(10,10,12,.4)!important}
+.catbanner.pos-top .ov{justify-content:flex-start}
+.catbanner.pos-mid .ov{justify-content:center;align-items:center}
+.tile .ov small,.catbanner .ov small{color:#e6e8ec;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.editc{position:absolute;top:8px;right:8px;z-index:6;width:32px;height:32px;border-radius:9px;border:0;background:rgba(20,20,20,.85);color:#fff;display:grid;place-items:center;font-size:.9rem;cursor:pointer;backdrop-filter:blur(4px)}
+.editc:hover{background:var(--red)}
+.cathead-edit{margin-left:auto}
+.pj.gc .gx{left:8px;right:auto}
+/* customize modal */
+#custDlg .inr{width:min(440px,94vw)}
+#custDlg>.inr label{display:block;margin:.2rem 0 1rem;font-weight:600}
+#custDlg label input[type=text]{margin-top:.35rem;font-weight:400}
+.ccprev{height:120px;border-radius:12px;overflow:hidden;background:#0c0c0c;display:grid;place-items:center;margin-bottom:.7rem;border:1px solid #2b2b2b}
+.ccprev img{width:100%;height:100%;object-fit:cover}
+.custpos{margin:.6rem 0 1rem;font-weight:600}
+.posbtns{display:flex;gap:.5rem;margin-top:.5rem}
+.posbtns button{flex:1;padding:.6rem;border-radius:11px;border:1px solid #2b2b2b;background:#1e1e1e;color:#fff;cursor:pointer;font-weight:600}
+.posbtns button.on{background:var(--red);border-color:var(--red)}
 .pg .backtile{grid-column:1/-1;aspect-ratio:auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:.85rem;background:rgba(72,183,255,.08);border:1px dashed var(--red);color:#9fd8ff;font-weight:700;border-radius:12px;cursor:pointer}
 .pg.sq .backtile{aspect-ratio:auto;border-radius:12px}
 /* -- admin panel polish -- */
@@ -608,20 +639,21 @@ dialog.mini p.sub{margin:0 0 1.1rem;color:var(--tx2);font-size:.92rem}
 <div class="cvrow"><a class="btn o" id="cv" href="#about">Download CV &darr;</a><label class="btn s adm-only">Upload new CV<input id="cvu" type="file" accept=".pdf,.doc,.docx,application/pdf" hidden></label></div><span id="cvn" class="lv" role="status"></span>
 </div></div></section>
 
+<section class="alt" id="portfolio"><div class="w">
+<h2 class="rv">MY <i>PORTFOLIO</i></h2><p class="sub rv">Explore some of my best work.</p>
+<div id="cc"></div>
+<div id="pv" class="hid">
+<div class="bk"><button class="btn s o" id="bk" type="button">&lsaquo; Back to all</button><h3 id="pt"></h3></div>
+<div class="fil" id="ct" role="group" aria-label="Categories"></div>
+<div class="fil" id="sf" role="group" aria-label="Filter by subcategory"></div>
+<div class="g pg" id="pg"></div></div>
+</div></section>
+
 <section id="services"><div class="w">
 <h2 class="rv">MY <i>SERVICES</i></h2><p class="sub rv">Design and motion work, from first idea to final delivery.</p>
 <div class="g sv" id="sv"></div>
 </div></section>
 
-<section class="alt" id="portfolio"><div class="w">
-<h2 class="rv">MY <i>PORTFOLIO</i></h2><p class="sub rv">Explore some of my best work.</p>
-<div class="g cc" id="cc"></div>
-<div id="pv" class="hid">
-<div class="bk"><button class="btn s o" id="bk" type="button">Back to categories</button><h3 id="pt"></h3></div>
-<div class="fil" id="ct" role="group" aria-label="Categories"></div>
-<div class="fil" id="sf" role="group" aria-label="Filter by subcategory"></div>
-<div class="g pg" id="pg"></div></div>
-</div></section>
 
 <section id="skills"><div class="w">
 <div class="skh"><div><h2 class="rv">MY <i>SKILLS</i></h2><p class="sub rv">Tools I use to bring ideas to life.</p></div>
@@ -719,6 +751,16 @@ dialog.mini p.sub{margin:0 0 1.1rem;color:var(--tx2);font-size:.92rem}
 <button type="button" data-k="x">&#9003;</button><button type="button" data-k="0">0</button><button type="button" data-k="c">&#10005;</button>
 </div>
 <div class="pmsg" id="pinMsg"></div>
+</div></dialog>
+<dialog id="custDlg" class="mini"><div class="inr">
+<h3 id="custTitle">Customize</h3>
+<p class="sub" id="custSub">Set a name, a cover photo, and where the name sits.</p>
+<label>Name<input id="custName" type="text" autocomplete="off"></label>
+<div class="ccprev" id="custPrev"></div>
+<div class="cta" style="justify-content:flex-start;margin-bottom:.4rem"><label class="btn s">Upload cover<input id="custFile" type="file" accept="image/*" hidden></label><button class="btn s o" type="button" id="custRemove">Remove cover</button></div>
+<div class="custpos">Name position:<div class="posbtns" id="custPos"><button type="button" data-p="top">Top</button><button type="button" data-p="mid">Middle</button><button type="button" data-p="bot">Bottom</button></div></div>
+<div class="cta"><button class="btn s o" type="button" id="custCancel">Cancel</button><button class="btn s" type="button" id="custSave">Save</button></div>
+<div class="lv" id="custMsg" role="status" style="text-align:center;margin-top:.5rem"></div>
 </div></dialog>
 <script>
 (function(){
@@ -849,7 +891,7 @@ async function loadData(){
 $('sv').innerHTML=SERVICES.map(function(s){return "<div class='card rv'><div class='ic'>"+svg(ICONS[s[0]])+"</div><h3>"+s[1]+"</h3><p>"+s[2]+"</p></div>"}).join('');
 $('tl').innerHTML=STEPS.map(function(s,i){return "<div class='st rv'><div class='n'>0"+(i+1)+"</div><div><h3>"+s[0]+"</h3><p>"+s[1]+"</p></div></div>"}).join('');
 $('sk').innerHTML=SKILLS.map(function(s){var u=s.level==null;return "<div class='card rv' style='text-align:center'><div class='ic t' style='margin-inline:auto'>"+s.abbr+"</div><h3>"+s.name+"</h3><div class='bar"+(u?' unset':'')+"'><i data-w='"+(u?0:s.level)+"'></i></div><div class='lv'>"+(u?'Level not set':s.level+'%')+"</div></div>"}).join('');
-$('cc').innerHTML=Object.keys(MAIN).map(function(k){return "<div class='cat rv' data-k='"+k+"'><img src='"+cover(k)+"' alt=''><h3>"+MAIN[k].name+"</h3><p>"+MAIN[k].blurb+"</p><button class='btn' type='button'>View Projects</button></div>"}).join('');
+renderPortfolio();
 
 /* ================= HERO PHOTO ================= */
 var hero=$('heroImg');
@@ -881,23 +923,43 @@ function thumb(p,n){
   if(v.thumb)return "<img src='"+ea(v.thumb)+"' alt='"+ea(p.title)+"' loading='lazy'>";
   if(v.kind==='file')return "<video src='"+ea(v.src)+"#t=0.5' muted playsinline preload='metadata'></video>"}
  return "<img src='"+ph(n)+"' alt='' loading='lazy'>"}
+/* ---- cover / label / name customization (stored in site_settings) ---- */
+function sGet(k){return (S.set&&S.set[k]!=null&&S.set[k]!=='')?S.set[k]:''}
+function catName(k){return sGet('name_c_'+k)||MAIN[k].name}
+function labelPos(t,id){return sGet('labelpos_'+t+'_'+id)||'bot'}
+function tileCover(t,id,proj,seed){var c=sGet('cover_'+t+'_'+id);
+ if(c)return "<img src='"+ea(c)+"' alt='' loading='lazy'>";
+ if(t==='c')return "<img src='"+cover(id)+"' alt='' loading='lazy'>";
+ return thumb(proj,seed)}
+function editBadge(t,id){return (adm()&&t!=='none')?"<span class='editc' role='button' tabindex='0' data-edit='"+t+":"+ea(id)+"' title='Customize'>✎</span>":''}
+function tileHTML(o){var pos=labelPos(o.t,o.id);
+ return "<button class='pj tile pos-"+pos+" "+(o.cls||'')+"' "+(o.data||'')+">"+tileCover(o.t,o.id,o.proj,o.seed)+"<span class='ov'><b class='namebtn'>"+esc(o.name)+"</b>"+(o.sub?"<small>"+esc(o.sub)+"</small>":'')+"</span>"+editBadge(o.t,o.id)+(o.extra||'')+"</button>"}
+function renderPortfolio(){
+ if(!$('cc'))return;
+ $('cc').innerHTML=Object.keys(MAIN).map(function(k){
+  var subs=subsOf(k);
+  var tiles=subs.length?subs.map(function(s){var r=projsOf(s.id),c=r.length;
+    return tileHTML({t:'s',id:s.id,name:s.name,proj:r[0],seed:s.id,sub:(c?c+(c>1?' designs':' design'):'Coming soon'),cls:'sc',data:"data-s='"+s.id+"' data-k='"+k+"'"})}).join(''):"<p class='lv' style='padding:.2rem'>Coming soon.</p>";
+  var pos=labelPos('c',k);
+  return "<div class='catblock rv' data-k='"+k+"'><div class='catbanner pos-"+pos+"'>"+tileCover('c',k)+"<span class='ov'><b class='namebtn big'>"+esc(catName(k))+"</b></span>"+editBadge('c',k)+"</div><div class='g subgrid'>"+tiles+"</div></div>"
+ }).join('')}
 function renderSub(){
- $('ct').innerHTML=Object.keys(MAIN).map(function(k){return "<button type='button' data-k='"+k+"'"+(k===cur?" class='on'":'')+">"+svg(ICONS[ICON_OF[k]])+MAIN[k].name+"</button>"}).join('');
+ $('ct').innerHTML=Object.keys(MAIN).map(function(k){return "<button type='button' data-k='"+k+"'"+(k===cur?" class='on'":'')+">"+svg(ICONS[ICON_OF[k]])+esc(catName(k))+"</button>"}).join('');
  $('sf').innerHTML=[{id:'All',name:'All'}].concat(subsOf(cur)).map(function(s){return "<button type='button' data-s='"+s.id+"'"+(String(s.id)===String(sub)?" class='on'":'')+">"+esc(s.name)+"</button>"}).join('')}
 function renderGrid(){
  var pg=$('pg'),subs=subsOf(cur),isImg=MAIN[cur].type==='image';
  if(sub==='All'){
   pg.classList.remove('sq');
   pg.innerHTML=subs.length?subs.map(function(s){var r=projsOf(s.id),c=r.length;
-   return "<button class='pj sc' data-s='"+s.id+"'>"+thumb(r[0],s.id)+"<span class='ov'><b>"+esc(s.name)+"</b><small>"+(c?c+(c>1?' designs':' design'):'Coming soon')+"</small></span></button>"}).join(''):"<p class='lv'>No subcategories yet.</p>";
+   return tileHTML({t:'s',id:s.id,name:s.name,proj:r[0],seed:s.id,sub:(c?c+(c>1?' designs':' design'):'Coming soon'),cls:'sc',data:"data-s='"+s.id+"' data-k='"+cur+"'"})}).join(''):"<p class='lv'>No subcategories yet.</p>";
   fade(pg);return}
  var grps=groupsOf(sub);
  if(grps.length&&grp===null){
   pg.classList.remove('sq');
   var ung=projsOf(sub).filter(function(p){return !p.group_id});
   var fh=grps.map(function(g){var r=projsOfGroup(g.id),c=r.length;
-   return "<button class='pj gc' data-g='"+g.id+"'>"+thumb(r[0],'g'+g.id)+"<span class='ov'><b>"+esc(g.name)+"</b><small>"+(c?c+(c>1?' designs':' design'):'Empty')+"</small></span>"+(adm()?"<span class='gx' role='button' tabindex='0' data-gid='"+g.id+"' data-gn='"+ea(g.name)+"'>✕</span>":'')+"</button>"}).join('');
-  if(ung.length)fh+="<button class='pj gc' data-g='__none'>"+thumb(ung[0],777)+"<span class='ov'><b>Others</b><small>"+ung.length+(ung.length>1?' designs':' design')+"</small></span></button>";
+   return tileHTML({t:'g',id:g.id,name:g.name,proj:r[0],seed:'g'+g.id,sub:(c?c+(c>1?' designs':' design'):'Empty'),cls:'gc',data:"data-g='"+g.id+"'",extra:(adm()?"<span class='gx' role='button' tabindex='0' data-gid='"+g.id+"' data-gn='"+ea(g.name)+"'>✕</span>":'')})}).join('');
+  if(ung.length)fh+=tileHTML({t:'none',id:'__none',name:'Others',proj:ung[0],seed:777,sub:ung.length+(ung.length>1?' designs':' design'),cls:'gc',data:"data-g='__none'"});
   pg.innerHTML=fh||"<p class='lv'>Nothing here yet.</p>";fade(pg);return}
  pg.classList.toggle('sq',isImg);
  if(grp==='__none')shown=projsOf(sub).filter(function(p){return !p.group_id});
@@ -909,9 +971,12 @@ function renderGrid(){
  pg.innerHTML=bk+(shown.length?tiles:(bk?"":"<p class='lv'>Nothing here yet.</p>"));
  fade(pg)}
 function refresh(){if(cur){if(sub!=='All'&&!subsOf(cur).some(function(s){return String(s.id)===String(sub)}))sub='All';renderSub();renderGrid()}}
-function openCat(k){cur=k;sub='All';grp=null;$('cc').classList.add('hid');$('pv').classList.remove('hid');$('pt').textContent=MAIN[k].name;renderSub();renderGrid();fade($('pv'));$('pv').scrollIntoView({behavior:'smooth',block:'start'})}
-$('cc').addEventListener('click',function(e){var c=e.target.closest('.cat');if(c)openCat(c.dataset.k)});
-$('ct').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=b.dataset.k;sub='All';grp=null;$('pt').textContent=MAIN[cur].name;renderSub();renderGrid()});
+function openCat(k){cur=k;sub='All';grp=null;$('cc').classList.add('hid');$('pv').classList.remove('hid');$('pt').textContent=catName(k);renderSub();renderGrid();fade($('pv'));$('pv').scrollIntoView({behavior:'smooth',block:'start'})}
+function openSub(k,sid){cur=k;sub=sid;grp=null;$('cc').classList.add('hid');$('pv').classList.remove('hid');$('pt').textContent=catName(k);renderSub();renderGrid();fade($('pv'));$('pv').scrollIntoView({behavior:'smooth',block:'start'})}
+$('cc').addEventListener('click',function(e){
+ var ed=e.target.closest('.editc');if(ed){e.stopPropagation();if(adm())openCustomize(ed.dataset.edit);return}
+ var t=e.target.closest('.sc');if(t)openSub(t.dataset.k,t.dataset.s)});
+$('ct').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=b.dataset.k;sub='All';grp=null;$('pt').textContent=catName(cur);renderSub();renderGrid()});
 $('sf').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;sub=b.dataset.s;grp=null;renderSub();renderGrid()});
 $('bk').addEventListener('click',function(){cur=null;$('pv').classList.add('hid');$('cc').classList.remove('hid');fade($('cc'));$('portfolio').scrollIntoView({behavior:'smooth'})});
 $('pg').addEventListener('click',async function(e){
@@ -920,6 +985,7 @@ $('pg').addEventListener('click',async function(e){
   if(!confirm('Remove this item permanently?'))return;
   try{await rest('DELETE','projects?id=eq.'+id,undefined,true);delFiles([p.image_url,p.video_url]);S.projects=S.projects.filter(function(x){return x.id!==id});refreshAll()}
   catch(err){alert('Could not remove: '+err.message)}return}
+ var edc=e.target.closest('.editc');if(edc){e.stopPropagation();if(adm())openCustomize(edc.dataset.edit);return}
  if(e.target.closest('.ordbox')){e.stopPropagation();return}
  var gx=e.target.closest('.gx');
  if(gx){e.stopPropagation();if(!adm())return;delGroup(+gx.dataset.gid,gx.dataset.gn);return}
@@ -934,7 +1000,7 @@ $('dx').addEventListener('click',cl);dl.addEventListener('click',function(e){if(
 /* ================= ADMIN PANEL ================= */
 var mg=$('mg'),asg='graphic';
 function say(t){$('mst').textContent=t}
-function refreshAll(){refresh();subSel();renderSubsAdmin();renderFolderUI();$('mwarn').hidden=S.ok}
+function refreshAll(){refresh();renderPortfolio();subSel();renderSubsAdmin();renderFolderUI();$('mwarn').hidden=S.ok}
 function fillGroups(){
  var sid=+$('ms').value;
  if($('mgwrap'))$('mgwrap').style.display=HASGRP?'block':'none';
@@ -1049,7 +1115,7 @@ $('aman').onclick=function(){
 $('mx').addEventListener('click',function(){mg.close()});mg.addEventListener('click',function(e){if(e.target===mg)mg.close()});
 
 /* ================= LOGIN ================= */
-function on(){document.documentElement.classList.add('adm');$('abar').hidden=false;refresh()}
+function on(){document.documentElement.classList.add('adm');$('abar').hidden=false;refreshAll()}
 function ask(){if(location.hash==='#admin'&&!SES)$('alog').showModal()}
 addEventListener('hashchange',ask);
 $('af').addEventListener('submit',function(e){e.preventDefault();$('am').textContent='…';
@@ -1149,6 +1215,32 @@ $('fl').addEventListener('click',async function(e){var b=e.target.closest('butto
  if(a==='rn'){var nn=prompt('New folder name',g.name);if(!nn||!nn.trim()||nn.trim()===g.name)return;
   try{await rest('PATCH','groups?id=eq.'+id,{name:nn.trim()},true);g.name=nn.trim();renderFl();fillGroups();refresh();$('fst').textContent='Renamed ✓'}catch(err){$('fst').textContent='Failed: '+err.message}}
  else if(a==='rm'){await delGroup(id,b.dataset.gn)}});
+/* ---- CUSTOMIZE (cover / name / label position) ---- */
+var CUST={t:'',id:'',pos:'bot',cover:'',newCover:undefined};
+function custPosBtns(){[].forEach.call($('custPos').children,function(b){b.classList.toggle('on',b.dataset.p===CUST.pos)})}
+function custPrev(){var c=(CUST.newCover!==undefined)?CUST.newCover:CUST.cover;
+ $('custPrev').innerHTML=c?"<img src='"+ea(c)+"' alt=''>":(CUST.t==='c'?"<img src='"+cover(CUST.id)+"' alt=''>":"<span class='lv'>Auto cover (from a design)</span>")}
+function openCustomize(spec){var i=spec.indexOf(':'),t=spec.slice(0,i),id=spec.slice(i+1);CUST.t=t;CUST.id=id;CUST.newCover=undefined;
+ var nm=t==='c'?catName(id):t==='s'?subName(id):groupName(id);
+ var lab=t==='c'?'category':t==='s'?'subcategory':'folder';
+ $('custTitle').textContent='Customize '+lab;
+ $('custName').value=nm;CUST.pos=labelPos(t,id);custPosBtns();CUST.cover=sGet('cover_'+t+'_'+id);custPrev();$('custMsg').textContent='';$('custDlg').showModal()}
+$('custPos').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;CUST.pos=b.dataset.p;custPosBtns()});
+$('custFile').addEventListener('change',async function(){var f=this.files[0];this.value='';if(!f)return;$('custMsg').textContent='Uploading cover…';
+ try{var u=await uploadImage(f,'site',1400,/png|webp/i.test(f.type||''));CUST.newCover=u;custPrev();$('custMsg').textContent=''}catch(e){$('custMsg').textContent='Failed: '+e.message}});
+$('custRemove').addEventListener('click',function(){CUST.newCover='';custPrev()});
+$('custCancel').addEventListener('click',function(){$('custDlg').close()});
+$('custSave').addEventListener('click',async function(){var t=CUST.t,id=CUST.id,nm=$('custName').value.trim();$('custMsg').textContent='Saving…';
+ try{
+  if(nm){if(t==='c'){if(nm!==MAIN[id].name)await setSet('name_c_'+id,nm);else if(S.set['name_c_'+id]!=null)await delSet('name_c_'+id)}
+   else if(t==='s'){var s=S.subs.filter(function(x){return String(x.id)===String(id)})[0];if(s&&nm!==s.name){await rest('PATCH','subcategories?id=eq.'+id,{name:nm},true);s.name=nm}}
+   else if(t==='g'){var g=(S.groups||[]).filter(function(x){return String(x.id)===String(id)})[0];if(g&&nm!==g.name){await rest('PATCH','groups?id=eq.'+id,{name:nm},true);g.name=nm}}}
+  if(CUST.newCover!==undefined){var oldc=sGet('cover_'+t+'_'+id);
+   if(CUST.newCover){await setSet('cover_'+t+'_'+id,CUST.newCover);if(oldc&&oldc!==CUST.newCover)delFiles([oldc])}
+   else{if(oldc){await delSet('cover_'+t+'_'+id);delFiles([oldc])}}}
+  if(CUST.pos==='bot'){if(S.set['labelpos_'+t+'_'+id]!=null)await delSet('labelpos_'+t+'_'+id)}else await setSet('labelpos_'+t+'_'+id,CUST.pos);
+  $('custDlg').close();refreshAll();
+ }catch(e){$('custMsg').textContent='Failed: '+e.message}});
 
 /* ================= NEW: LIGHTBOX NAVIGATION (C6) ================= */
 var curIdx=0;
