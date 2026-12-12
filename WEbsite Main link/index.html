@@ -941,7 +941,7 @@ function renderPortfolio(){
   var tiles=subs.length?subs.map(function(s){var r=projsOf(s.id),c=r.length;
     return tileHTML({t:'s',id:s.id,name:s.name,proj:r[0],seed:s.id,sub:(c?c+(c>1?' designs':' design'):'Coming soon'),cls:'sc',data:"data-s='"+s.id+"' data-k='"+k+"'"})}).join(''):"<p class='lv' style='padding:.2rem'>Coming soon.</p>";
   var pos=labelPos('c',k);
-  return "<div class='catblock rv' data-k='"+k+"'><div class='catbanner pos-"+pos+"'>"+tileCover('c',k)+"<span class='ov'><b class='namebtn big'>"+esc(catName(k))+"</b></span>"+editBadge('c',k)+"</div><div class='g subgrid'>"+tiles+"</div></div>"
+  return "<div class='catblock' data-k='"+k+"'><div class='catbanner pos-"+pos+"'>"+tileCover('c',k)+"<span class='ov'><b class='namebtn big'>"+esc(catName(k))+"</b></span>"+editBadge('c',k)+"</div><div class='g subgrid'>"+tiles+"</div></div>"
  }).join('')}
 function renderSub(){
  $('ct').innerHTML=Object.keys(MAIN).map(function(k){return "<button type='button' data-k='"+k+"'"+(k===cur?" class='on'":'')+">"+svg(ICONS[ICON_OF[k]])+esc(catName(k))+"</button>"}).join('');
